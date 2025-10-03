@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Privada</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #28a745;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .welcome-message {
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .logout-btn {
+            display: block;
+            width: 200px;
+            margin: 0 auto;
+            padding: 12px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .content {
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¡Bienvenido a Jumanji!</h1>
+        <div class="welcome-message">
+            Has iniciado sesión correctamente.
+        </div>
+        <div class="content">
+            <p>Este es un lugar privado que solo es accesible después de haber iniciado sesión correctamente.</p>
+            <p>El acceso está protegido mediante localStorage, que almacena el estado de autenticación del usuario.</p>
+        </div>
+        <a href="#" class="logout-btn" id="logoutBtn">Cerrar Sesión</a>
+    </div>
+
+    <script>
+
+        function checkAuthentication() {
+            const logged = localStorage.getItem('logged');
+            if (logged !== 'true') {
+                window.location.href = 'index.html';
+            }
+        }
+
+
+        function logout() {
+            localStorage.removeItem('logged');
+            window.location.href = 'index.html';
+        }
+
+
+        checkAuthentication();
+
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+    </script>
+</body>
+</html>
